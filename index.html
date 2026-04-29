@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Czy mogę już iść do domu</h1>
+
+    <p>
+        Godzina: 14:
+        <input type="number" id="minuty" placeholder="np. 30">
+    </p>
+
+    <button id="sprawdz">Sprawdź</button>
+
+    <p id="wynik"></p>
+
+    <script>
+        const przycisk = document.getElementById("sprawdz");
+        const input = document.getElementById("minuty");
+        const wynik = document.getElementById("wynik");
+
+        przycisk.addEventListener("click", function() {
+            let minuty = parseInt(input.value);
+
+            if (minuty > 55) {
+                wynik.textContent = "Czas rozpocząć popołudnie";
+                wynik.style.color = "green";
+            } else {
+                wynik.textContent = "Jeszcze się musimy pouczyć";
+                wynik.style.color = "red";
+            }
+        });
+    </script>
+
+</body>
+</html>
